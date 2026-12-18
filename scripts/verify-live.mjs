@@ -15,14 +15,20 @@ try {
   await page.goto(URL, { waitUntil: "networkidle" });
 
   const methodologyVisible = await page.getByTestId("methodology").isVisible();
-  const methodologyText = methodologyVisible ? await page.getByTestId("methodology").innerText() : "";
+  const methodologyText = methodologyVisible
+    ? ((await page.getByTestId("methodology").textContent()) ?? "")
+    : "";
   const methodologyAnchors = await page.locator("#method-ablation_culprit").count();
   if (!methodologyVisible) failures.push("methodology section missing");
   if (!methodologyText.includes("Methodology — how LeakLens decides")) {
     failures.push("methodology heading missing");
   }
-  if (!methodologyText.includes("10 pp") || !methodologyText.includes("ablation_culprit")) {
-    failures.push("methodology thresholds or rule table incomplete");
+  const hasThreshold = methodologyText.includes("10 pp");
+  const hasRuleId = methodologyText.includes("ablation_culprit");
+  if (!hasThreshold || !hasRuleId) {
+    failures.push(
+      `methodology thresholds or rule table incomplete (10pp=${hasThreshold}, ruleId=${hasRuleId}, length=${methodologyText.length})`,
+    );
   }
   if (methodologyAnchors !== 1) failures.push("methodology rule anchors missing");
 
