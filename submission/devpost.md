@@ -1,0 +1,84 @@
+# Devpost submission draft — LeakLens
+
+> Fill in the bracketed placeholders (repo URL, live URL, video URL) after creating the GitHub repo and uploading the video.
+
+## Fields
+
+- **Project name:** LeakLens
+- **Tagline:** Zero-install ML data-leakage auditor that proves "too good to be true" accuracy with cross-validated ablation.
+- **Category / tracks:** Computer Science & Artificial Intelligence; Mathematics & Physics. Target awards: Technology & AI Innovation, Excellence in Science & Mathematics.
+- **Public repo:** [https://github.com/<user>/leaklens](https://github.com/<user>/leaklens) — replace `<user>`
+- **Live app (GitHub Pages):** [https://<user>.github.io/leaklens/](https://<user>.github.io/leaklens/) — replace `<user>`
+- **Demo video (2–5 min):** [TODO: video URL]
+- **Built with:** react, typescript, vite, vitest, playwright, html, css
+
+## Elevator pitch
+
+A model that reports 99% accuracy on a tabular dataset is usually leaking. LeakLens runs in the browser, audits a labelled CSV for duplicates, ID-like columns, single-feature shortcuts and train/test contamination, and proves the problem with a counterfactual: remove the culprit column, re-run the same seeded cross-validation, and watch 99.5% fall to 70.6%.
+
+## About the project
+
+### Inspiration
+
+Student ML projects and science-fair entries routinely report accuracy that is too good to be true — a column that was filled in after the outcome, an ID that acts as a row fingerprint, duplicate rows split across train and test, or a label copy hiding among the features. Existing leakage tools (Cleanlab, Deepchecks, Great Expectations) live in Python pipelines and require a trained model. We wanted a zero-install lab that a student or judge can open in a browser, drop a CSV into, and get evidence they can argue with.
+
+### What it does
+
+- **Upload or paste a labelled CSV** (or load one of two bundled synthetic demos: a planted leak and a clean control).
+- **Deterministic checks:** exact duplicate rows, duplicate features, constant columns, ID-like columns, single-feature shortcuts (compared against 30 seeded label permutations), train/test overlap when a split column is present, and class imbalance.
+- **Evidence loop:** a from-scratch CART decision tree is evaluated with seeded stratified k-fold cross-validation; every feature is then removed in turn and the identical CV is re-run. The report shows baseline accuracy ± bootstrap CI, each feature's accuracy drop ± paired bootstrap CI, and flags features whose removal costs ≥ 10 points with a CI above zero.
+- **One-screen verdict:** "Leak detected / Suspicious signals / No strong leakage signals", ranked findings with severity, plain-English why, evidence numbers and a concrete fix.
+- **Exports:** a deterministic JSON report and a cleaned CSV (drops checked columns and duplicate rows; never the target).
+
+On the planted-leak demo: baseline CV accuracy 99.5% (95% CI 98.9–100.0%) drops to 70.6% when `batch_code` is removed — a 28.9-point fall (95% CI +25.3 to +32.6 pp). `batch_code` is also flagged as a single-feature shortcut (99.5% alone vs 53.5% under shuffled labels), `sample_id` is flagged as ID-like, and 36/636 rows are exact duplicates. On the clean control — same generator without the leak columns, same thresholds — baseline CV is 65.3% (95% CI 61.7–68.8%), no feature's removal reaches the 10-point flag, and the verdict is `no_strong_signals`.
+
+### How we built it
+
+- **Engine first, UI second.** Pure TypeScript modules under `src/engine/` implement the RFC 4180 CSV parser and type inference, the Gini CART tree (depth 6, deterministic tie-breaks, missing-value routing), stratified seeded k-fold CV with bootstrap CIs, the permutation null for single-feature shortcuts, paired-bootstrap ablation, structural checks, ranking/verdict and exports.
+- **Determinism by construction.** One explicit seed feeds named RNG streams (FNV-1a + mulberry32) for folds, permutations and resamples. No `Math.random`, no clock in the report; identical inputs produce a byte-identical JSON report.
+- **No network at runtime.** React + Vite static site with no backend, no APIs, no fonts/CDNs; the demos are embedded strings. The production build injects `Content-Security-Policy: connect-src 'none'`, and the Playwright test fails on any external request.
+- **Tests as the gate.** 42 Vitest tests cover the parser, tree, CV/bootstrap, every structural check, tiny/continuous/missing/malformed inputs, cleaned CSV quoting, determinism, seed stability, and the acceptance contract (planted leak flagged with an ablation delta; clean control not flagged at the same thresholds). A Playwright Chromium smoke test drives the built app end-to-end, including a parsed JSON download.
+- **Synthetic, reproducible fixtures.** `scripts/generate-fixtures.mjs` generates both demo CSVs with fixed seeds: 600 clean rows with a logistic signal, and a 636-row planted version with `sample_id`, `batch_code = outcome × 10 + noise` and 36 duplicate rows.
+
+### Challenges we ran into
+
+- **Thresholds that do not cry wolf.** A 5-point ablation threshold flagged a legitimate feature on the clean control; we raised the flag to ≥ 10 points with a paired bootstrap CI above zero, kept the high bar at 15 points, and locked the clean-control test to the same thresholds as the leak test.
+- **ID-like detection with duplicate rows.** Duplicate copies lower a column's raw uniqueness, hiding identifiers; we compute uniqueness on distinct rows while keeping identifier-pattern rules (name hint, consecutive integers, prefixed numbers) so ordinary continuous columns are not flagged.
+- **Greedy trees cannot split pure XOR.** A Gini-greedy tree has zero gain at the root of XOR; the tests now model a conditional depth-2 interaction and assert that a zero-gain feature never produces a split.
+- **Offline guarantees.** Fetching the bundled demos would violate `connect-src 'none'`, so the generator emits the CSVs both as downloadable files and as bundled string constants.
+
+### Accomplishments we are proud of
+
+- A real, from-scratch analysis engine with zero ML/statistics dependencies: parser, CART tree, stratified CV, bootstrap CIs, permutation null and paired ablation.
+- A clean-control acceptance test that proves the detector is not just flagging everything.
+- Byte-for-byte deterministic reports and a CSP that makes "nothing leaves your browser" enforced rather than promised.
+- A vivid, honest demo: 99.5% → 70.6% with the culprit named and a fix attached.
+
+### What we learned
+
+- The most convincing leakage claim is counterfactual: same data, same folds, same seed, one column removed.
+- Statistical guardrails (permutation null, paired CI, low-confidence state, continuous-target rejection) matter as much as the happy path.
+- Determinism is a feature: it makes results testable and makes the exported evidence auditable.
+
+### What's next
+
+- Near-duplicate and entity-group leakage detection (dedupe by fuzzy fingerprints, group-aware splits).
+- Regression targets and additional probe models (logistic baseline, k-NN) behind the same ablation loop.
+- A "teacher mode" that injects a seeded leak into a clean CSV for classroom exercises, and shareable report links that stay fully client-side.
+
+## Acknowledgments
+
+Built with React, Vite, TypeScript, Vitest and Playwright (open-source). All demo data is synthetic and generated by a seeded script. An AI coding assistant (Kilo) was used in development; the app makes no AI or API calls at runtime and runs fully offline with a `connect-src 'none'` CSP. No prior-project or boilerplate code was reused. Full list: `ACKNOWLEDGMENTS.md` in the repo.
+
+## Video script (2–5 minutes)
+
+| Time | Beat |
+|---|---|
+| 0:00 | Hook: "This model says 99.5% accuracy. It's leaking. Here's the proof." Show the app landing page. |
+| 0:20 | Load `planted-leak.csv`; point out 636 rows × 8 columns, target auto-selected `outcome`. Run audit. |
+| 0:45 | Verdict "Leak detected"; findings: single-feature shortcut, ID-like `sample_id`, 36 duplicate rows. |
+| 1:15 | Show the ablation chart and numbers: 99.5% → 70.6%, −28.9 pp, CI +25.3 to +32.6 pp. Explain how it's computed (same seed, same folds, one feature removed, paired bootstrap CI). |
+| 1:40 | Drop `batch_code` (already checked), export cleaned CSV and JSON report; show the report fields. |
+| 2:00 | Load `clean-control.csv`, run audit: 65.3% baseline, no findings, no flags at the same thresholds. "It doesn't just shout leak." |
+| 2:25 | Method + guarantees: from-scratch parser/tree/CV/stats, deterministic seed, CSP `connect-src 'none'`, tests (42 unit + Playwright e2e). |
+| 2:50 | Limits (evidence not proof; classification only; small-sample warnings), why it's different from Cleanlab/Deepchecks/Great Expectations, link to repo and live app. |
