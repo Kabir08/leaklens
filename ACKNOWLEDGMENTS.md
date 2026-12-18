@@ -37,8 +37,18 @@ No charting, ML, statistics, CSV or hashing library is used in the app: the CSV 
 - No code from Gatehouse or any other prior project was copied or reused.
 - No starter template or boilerplate repository was used beyond standard Vite/TypeScript project configuration.
 
-## References (design context, not code)
+## References
 
-- Cleanlab — <https://github.com/cleanlab/cleanlab>
-- Deepchecks train/test validation docs — <https://docs.deepchecks.com/stable/tabular/auto_checks/train_test_validation/plot_index_leakage.html>
-- Great Expectations — <https://greatexpectations.io/>
+Design context and comparison sources (not code). All sources accessed **2026-12-18** for the dated comparison in `docs/comparison.md`. No competitor code was copied or reused, and no competitor tool was installed or run for this project.
+
+- **C1 Cleanlab** — repository: <https://github.com/cleanlab/cleanlab> ; Datalab issue types: <https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html> ; Northcutt, Jiang & Chuang (2021), *Confident Learning*, JAIR 70:1373–1411: <https://jair.org/index.php/jair/article/view/12125> (arXiv: <https://arxiv.org/abs/1911.00068>)
+- **C2 Deepchecks** — repository: <https://github.com/deepchecks/deepchecks> ; train/test validation checks: <https://docs.deepchecks.com/stable/tabular/auto_checks/train_test_validation/index.html> ; index leakage page: <https://docs.deepchecks.com/stable/tabular/auto_checks/train_test_validation/plot_index_leakage.html>
+- **C3 Great Expectations** — repository: <https://github.com/great-expectations/great_expectations> (redirects to <https://github.com/fivetran/great_expectations>) ; expectation gallery: <https://greatexpectations.io/expectations/>
+- **C4 TSAuditor** — repository: <https://github.com/imann128/tsauditor> ; docs: <https://tsauditor.readthedocs.io/en/stable/>
+- **C5 DataCourt** — repository: <https://github.com/tanjil744/datacourt>
+- **C6 AutoMLQuantILDetect** — repository: <https://github.com/SEC4AI-AI4SEC/AutoMLQuantILDetect> ; paper: <https://arxiv.org/abs/2401.14283> ; Information Sciences 2025: <https://doi.org/10.1016/j.ins.2025.122419>
+- **C7 Hash_and_search** (CVPR 2026 Oral) — repository: <https://github.com/yeshwanth95/Hash_and_search> ; paper: <https://arxiv.org/abs/2304.02296>
+- **R1 Kapoor & Narayanan** — *Leakage and the Reproducibility Crisis in ML-based Science*: <https://arxiv.org/abs/2207.07048>
+- **R2 Kaufman, Rosset, Perlich & Stitelman (2012)** — *Leakage in Data Mining: Formulation, Detection, and Avoidance*, ACM TKDD 6(4):1–21: <https://doi.org/10.1145/2382577.2382579>
+- **R3 Northcutt, Jiang & Chuang (2021)** — see C1.
+- **L1 LeakLens measured evidence** — `tests/fixtures.test.ts` (seed 42, 5 folds); CSVs in `docs/figures/`

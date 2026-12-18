@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="430" viewBox="0 0 820 430" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="820" height="430" fill="#ffffff"/>
+  <text x="20" y="26" font-size="16" font-weight="700" fill="#111827">Figure F2. LeakLens measured fixture evidence (seed 42, 5-fold stratified CV)</text>
+  <text x="20" y="45" font-size="11.5" fill="#4b5563">Measured by tests/fixtures.test.ts on synthetic fixtures. Ablation: removing batch_code drops 99.5% → 70.6%</text>
+  <text x="20" y="60" font-size="11.5" fill="#4b5563">(−28.9 pp; paired bootstrap 95% CI +25.3 to +32.6 pp). Clean control: 0 high/medium findings at the same thresholds.</text>
+  <line x1="64" y1="338" x2="790" y2="338" stroke="#e5e7eb"/>
+      <text x="54" y="342" font-size="11" fill="#6b7280" text-anchor="end">0%</text><line x1="64" y1="272.5" x2="790" y2="272.5" stroke="#e5e7eb"/>
+      <text x="54" y="276.5" font-size="11" fill="#6b7280" text-anchor="end">25%</text><line x1="64" y1="207" x2="790" y2="207" stroke="#e5e7eb"/>
+      <text x="54" y="211" font-size="11" fill="#6b7280" text-anchor="end">50%</text><line x1="64" y1="141.5" x2="790" y2="141.5" stroke="#e5e7eb"/>
+      <text x="54" y="145.5" font-size="11" fill="#6b7280" text-anchor="end">75%</text><line x1="64" y1="76" x2="790" y2="76" stroke="#e5e7eb"/>
+      <text x="54" y="80" font-size="11" fill="#6b7280" text-anchor="end">100%</text>
+  <line x1="64" y1="338" x2="790" y2="338" stroke="#9ca3af"/>
+  <g>
+    <rect x="64" y="77.31" width="130.8" height="260.69" rx="4" fill="#b23b3b"/>
+    <text x="129.4" y="69.31" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">99.5%</text>
+    <text x="129.4" y="356" font-size="10.5" fill="#374151" text-anchor="middle">Planted leak</text>
+    <text x="129.4" y="370" font-size="10.5" fill="#374151" text-anchor="middle">CV accuracy (all features)</text>
+  </g><g>
+    <rect x="212.8" y="153.02800000000002" width="130.8" height="184.97199999999998" rx="4" fill="#1b7f4b"/>
+    <text x="278.20000000000005" y="145.02800000000002" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">70.6%</text>
+    <text x="278.20000000000005" y="356" font-size="10.5" fill="#374151" text-anchor="middle">Planted leak</text>
+    <text x="278.20000000000005" y="370" font-size="10.5" fill="#374151" text-anchor="middle">CV accuracy without batch_code</text>
+  </g><g>
+    <rect x="361.6" y="202.808" width="130.8" height="135.192" rx="4" fill="#6b7280"/>
+    <text x="427" y="194.808" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">51.6%</text>
+    <text x="427" y="356" font-size="10.5" fill="#374151" text-anchor="middle">Planted leak</text>
+    <text x="427" y="370" font-size="10.5" fill="#374151" text-anchor="middle">majority-class baseline</text>
+  </g><g>
+    <rect x="510.40000000000003" y="166.914" width="130.8" height="171.086" rx="4" fill="#2563eb"/>
+    <text x="575.8000000000001" y="158.914" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">65.3%</text>
+    <text x="575.8000000000001" y="356" font-size="10.5" fill="#374151" text-anchor="middle">Clean control</text>
+    <text x="575.8000000000001" y="370" font-size="10.5" fill="#374151" text-anchor="middle">CV accuracy</text>
+  </g><g>
+    <rect x="659.2" y="200.974" width="130.8" height="137.026" rx="4" fill="#93a3b8"/>
+    <text x="724.6" y="192.974" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">52.3%</text>
+    <text x="724.6" y="356" font-size="10.5" fill="#374151" text-anchor="middle">Clean control</text>
+    <text x="724.6" y="370" font-size="10.5" fill="#374151" text-anchor="middle">majority-class baseline</text>
+  </g>
+  <text x="20" y="416" font-size="10.5" fill="#6b7280">Source: L1 — LeakLens tests/fixtures.test.ts, planted-leak.csv (636 rows) and clean-control.csv (600 rows). Data: docs/figures/leaklens-evidence.csv.</text>
+</svg>

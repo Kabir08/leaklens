@@ -1,0 +1,6 @@
+metric,label,value_rounded,unit,raw_value,seed,folds,source
+planted_baseline,Planted leak — CV accuracy (all features),99.5,percent,0.9953,42,5,L1
+planted_without_culprit,Planted leak — CV accuracy without batch_code,70.6,percent,0.706,42,5,L1
+planted_majority,Planted leak — majority-class baseline,51.6,percent,0.5157,42,5,L1
+clean_baseline,Clean control — CV accuracy,65.3,percent,0.6533,42,5,L1
+clean_majority,Clean control — majority-class baseline,52.3,percent,0.5233,42,5,L1

@@ -42,6 +42,15 @@ test("planted leak demo is flagged with ablation evidence, clean control is not"
   }
   await expect(page.locator('a.header-link[href="#methodology"]')).toHaveCount(1);
 
+  // Dated comparison with similar and current solutions is visible before any audit.
+  const comparison = page.getByTestId("comparison");
+  await expect(comparison).toBeVisible();
+  await expect(comparison).toContainText("Similar and current solutions — accessed 2026-12-18");
+  await expect(comparison).toContainText("Cleanlab");
+  await expect(comparison).toContainText("DataCourt");
+  await expect(comparison).toContainText("99.5% → 70.6%");
+  await expect(page.locator('a.header-link[href="#comparison"]')).toHaveCount(1);
+
   // Planted leak demo
   await page.getByTestId("demo-planted").click();
   await expect(page.getByTestId("dataset-info")).toContainText("planted-leak.csv");

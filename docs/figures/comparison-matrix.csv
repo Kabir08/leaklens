@@ -1,0 +1,9 @@
+solution,source_id,browser_zero_install,probe_model_cv,single_feature_shortcut,ablation_with_ci,exact_duplicates,near_duplicates,id_or_split_overlap,label_issue_detection,clean_control_gate,tabular_classification,offline_runtime,multi_class_gt2
+LeakLens,L1,Y,Y,Y,Y,Y,N,Y,N,Y,Y,Y,Y
+Cleanlab,C1,N,P,N,N,Y,Y,N,Y,N,Y,P,Y
+Deepchecks,C2,N,P,P,N,Y,P,Y,P,N,Y,P,Y
+Great Expectations,C3,N,N,N,N,P,N,P,N,N,Y,P,Y
+TSAuditor,C4,N,P,P,N,P,N,P,N,N,P,P,P
+DataCourt,C5,P,Y,Y,P,Y,Y,Y,N,Y,Y,Y,N
+AutoMLQuantILDetect,C6,N,Y,N,N,N,N,N,N,P,P,P,Y
+Hash_and_search,C7,P,N,N,N,Y,Y,Y,N,N,N,P,N/A

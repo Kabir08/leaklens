@@ -750,13 +750,29 @@ input[type="number"] {
 }
 
 .threshold-note a,
-.methodology a {
+.methodology a,
+.comparison a {
   color: var(--accent);
   font-weight: 600;
 }
 
-.methodology {
+.methodology,
+.comparison {
   scroll-margin-top: 16px;
+}
+
+.comparison-table td,
+.comparison-table th {
+  vertical-align: top;
+}
+
+.comparison-table tbody th {
+  font-weight: 600;
+  min-width: 130px;
+}
+
+.comparison-note {
+  margin-top: 12px;
 }
 
 .method-grid {

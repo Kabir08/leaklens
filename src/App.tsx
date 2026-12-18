@@ -7,6 +7,7 @@ import { serializeReport } from "./engine/report";
 import type { AuditReport, Dataset } from "./engine/types";
 import { AblationChart } from "./ui/AblationChart";
 import { ColumnMapping } from "./ui/ColumnMapping";
+import { Comparison } from "./ui/Comparison";
 import { Dropzone } from "./ui/Dropzone";
 import { ExportBar } from "./ui/ExportBar";
 import { FindingsList } from "./ui/FindingsList";
@@ -177,6 +178,10 @@ export default function App() {
           <p className="header-nav">
             <a className="header-link" href="#methodology">
               Read the methodology ↓
+            </a>{" "}
+            ·{" "}
+            <a className="header-link" href="#comparison">
+              How it compares ↓
             </a>
           </p>
         </div>
@@ -254,6 +259,8 @@ export default function App() {
         )}
 
         <Methodology />
+
+        <Comparison />
       </main>
 
       <footer className="footer">

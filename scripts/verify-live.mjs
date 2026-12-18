@@ -32,6 +32,15 @@ try {
   }
   if (methodologyAnchors !== 1) failures.push("methodology rule anchors missing");
 
+  const comparisonVisible = await page.getByTestId("comparison").isVisible();
+  const comparisonText = comparisonVisible
+    ? ((await page.getByTestId("comparison").textContent()) ?? "")
+    : "";
+  if (!comparisonVisible) failures.push("comparison section missing");
+  if (!comparisonText.includes("Cleanlab") || !comparisonText.includes("2026-12-18")) {
+    failures.push("comparison section incomplete");
+  }
+
   await page.getByTestId("demo-planted").click();
   await page.getByTestId("run-audit").click();
   const verdict = await page.getByTestId("verdict").getAttribute("data-verdict", { timeout: 15000 });
@@ -47,7 +56,17 @@ try {
 
   console.log(
     JSON.stringify(
-      { URL, methodologyVisible, methodologyAnchors, verdict, baseline, findingCount, cleanVerdict, failures },
+      {
+        URL,
+        methodologyVisible,
+        methodologyAnchors,
+        comparisonVisible,
+        verdict,
+        baseline,
+        findingCount,
+        cleanVerdict,
+        failures,
+      },
       null,
       2,
     ),
