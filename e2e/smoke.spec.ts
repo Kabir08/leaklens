@@ -14,7 +14,33 @@ test("planted leak demo is flagged with ablation evidence, clean control is not"
   });
 
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "LeakLens" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "LeakLens", level: 1, exact: true })).toBeVisible();
+
+  // Methodology is available before any audit runs, with anchor targets and live thresholds.
+  const methodology = page.getByTestId("methodology");
+  await expect(methodology).toBeVisible();
+  await expect(methodology).toContainText("Methodology — how LeakLens decides");
+  await expect(page.getByTestId("methodology-rules")).toContainText("ablation_culprit");
+  await expect(page.getByTestId("methodology-rules")).toContainText("single_feature_shortcut");
+  await expect(page.getByTestId("methodology-thresholds")).toContainText("10 pp");
+  await expect(page.getByTestId("methodology-thresholds")).toContainText("15 pp");
+  await expect(page.getByTestId("methodology-thresholds")).toContainText("90%");
+  await expect(page.getByTestId("methodology-thresholds")).toContainText("30 per feature");
+  await expect(page.getByTestId("methodology-thresholds")).toContainText("500");
+  await expect(methodology).toContainText("Evidence, not proof");
+  for (const check of [
+    "duplicate_rows",
+    "duplicate_features",
+    "constant_column",
+    "id_like",
+    "single_feature_shortcut",
+    "train_test_contamination",
+    "class_imbalance",
+    "ablation_culprit",
+  ]) {
+    await expect(page.locator(`#method-${check}`)).toHaveCount(1);
+  }
+  await expect(page.locator('a.header-link[href="#methodology"]')).toHaveCount(1);
 
   // Planted leak demo
   await page.getByTestId("demo-planted").click();
@@ -42,6 +68,28 @@ test("planted leak demo is flagged with ablation evidence, clean control is not"
 
   await expect(page.getByTestId("export-json")).toBeEnabled();
   await expect(page.getByTestId("export-cleaned")).toBeEnabled();
+
+  // Each finding links to the matching rule row in the methodology table.
+  const findingLinks = page.locator('[data-testid="finding"] a.rule-link');
+  await expect(findingLinks.filter({ hasText: "How this is determined" }).first()).toBeVisible();
+  await expect(
+    page.locator('[data-testid="finding"] a.rule-link[href="#method-ablation_culprit"]'),
+  ).toHaveCount(1);
+  await expect(
+    page.locator('[data-testid="finding"] a.rule-link[href="#method-single_feature_shortcut"]'),
+  ).toHaveCount(1);
+  await expect(
+    page.locator('[data-testid="finding"] a.rule-link[href="#method-id_like"]'),
+  ).toHaveCount(1);
+  await expect(
+    page.locator('[data-testid="finding"] a.rule-link[href="#method-duplicate_rows"]'),
+  ).toHaveCount(1);
+  const linkCount = await findingLinks.count();
+  for (let i = 0; i < linkCount; i++) {
+    const href = await findingLinks.nth(i).getAttribute("href");
+    expect(href).not.toBeNull();
+    await expect(page.locator(href as string)).toHaveCount(1);
+  }
 
   // JSON export downloads a valid report with the same findings.
   const [download] = await Promise.all([

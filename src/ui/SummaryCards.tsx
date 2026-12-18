@@ -65,12 +65,13 @@ export function SummaryCards({ report }: SummaryCardsProps) {
         </div>
       </div>
       <p className="threshold-note">
-        <strong>Thresholds in force:</strong> ablation flags at ≥ {(t.ablationFlagDelta * 100).toFixed(0)} pp
-        accuracy drop with a paired bootstrap 95% CI above 0 (high ≥ {(t.ablationHighDelta * 100).toFixed(0)} pp);
-        single-feature shortcut at ≥ {(t.shortcutMinAccuracy * 100).toFixed(0)}% CV accuracy and above the 95th
-        percentile of {t.permutationRuns} seeded label permutations; duplicate rows medium ≥{" "}
-        {(t.duplicateMediumFraction * 100).toFixed(0)}%, high ≥ {(t.duplicateHighFraction * 100).toFixed(0)}%;
-        rows analysed need ≥ {t.minRowsForCv} with ≥ 2 per class for CV.
+        <strong>Decision rules in force:</strong> ablation flag at ≥{" "}
+        {(t.ablationFlagDelta * 100).toFixed(0)} pp accuracy drop with a paired bootstrap 95% CI
+        above 0 (high ≥ {(t.ablationHighDelta * 100).toFixed(0)} pp); single-feature shortcut at ≥{" "}
+        {(t.shortcutMinAccuracy * 100).toFixed(0)}% CV accuracy and above the permutation null;
+        duplicate rows medium ≥ {(t.duplicateMediumFraction * 100).toFixed(0)}%, high ≥{" "}
+        {(t.duplicateHighFraction * 100).toFixed(0)}%.{" "}
+        <a href="#methodology">Full methodology ↓</a>
       </p>
     </section>
   );

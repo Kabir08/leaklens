@@ -13,6 +13,19 @@ try {
   );
 
   await page.goto(URL, { waitUntil: "networkidle" });
+
+  const methodologyVisible = await page.getByTestId("methodology").isVisible();
+  const methodologyText = methodologyVisible ? await page.getByTestId("methodology").innerText() : "";
+  const methodologyAnchors = await page.locator("#method-ablation_culprit").count();
+  if (!methodologyVisible) failures.push("methodology section missing");
+  if (!methodologyText.includes("Methodology — how LeakLens decides")) {
+    failures.push("methodology heading missing");
+  }
+  if (!methodologyText.includes("10 pp") || !methodologyText.includes("ablation_culprit")) {
+    failures.push("methodology thresholds or rule table incomplete");
+  }
+  if (methodologyAnchors !== 1) failures.push("methodology rule anchors missing");
+
   await page.getByTestId("demo-planted").click();
   await page.getByTestId("run-audit").click();
   const verdict = await page.getByTestId("verdict").getAttribute("data-verdict", { timeout: 15000 });
@@ -26,7 +39,13 @@ try {
   const cleanVerdict = await page.getByTestId("verdict").getAttribute("data-verdict", { timeout: 15000 });
   if (cleanVerdict !== "no_strong_signals") failures.push(`unexpected clean verdict: ${cleanVerdict}`);
 
-  console.log(JSON.stringify({ URL, verdict, baseline, findingCount, cleanVerdict, failures }, null, 2));
+  console.log(
+    JSON.stringify(
+      { URL, methodologyVisible, methodologyAnchors, verdict, baseline, findingCount, cleanVerdict, failures },
+      null,
+      2,
+    ),
+  );
   if (failures.length > 0) process.exitCode = 1;
 } finally {
   await browser.close();

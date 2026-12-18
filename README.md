@@ -16,6 +16,7 @@ Upload a labelled CSV and LeakLens tells you whether a model's accuracy is *too 
 
 - **Live app (GitHub Pages):** <https://kabir08.github.io/leaklens/>
 - **Repository:** <https://github.com/Kabir08/leaklens>
+- **In-app methodology:** the app includes an always-available **Methodology** section with the exact structural rules, decision thresholds (populated from the same `THRESHOLDS` constants the engine uses), model and evaluation design, verdict logic, determinism guarantees and limits. Every finding links to its rule row.
 
 1. Open the live app, or run locally:
    ```bash
@@ -44,6 +45,10 @@ Or drop your own labelled CSV (classification targets with a handful of classes)
 All constants live in [`src/engine/thresholds.ts`](src/engine/thresholds.ts) and are written into every report under `config.thresholds`, so the UI, README and exported evidence quote the same numbers.
 
 ## How the evidence loop works
+
+The same methodology is rendered inside the app below the audit results (rule table, thresholds, verdict logic, determinism and limits):
+
+![LeakLens in-app Methodology section](docs/screenshots/methodology.png)
 
 1. **Parse and infer** (`src/engine/csv.ts`): RFC 4180 parser (quoted commas, `""` escapes, embedded newlines, CRLF/LF, BOM); per-column numeric/categorical inference; missing tokens `""`, `NA`, `N/A`, `null`, `NaN`, `none`.
 2. **Structural checks** (`src/engine/checks.ts`): duplicate rows, duplicate/constant features, ID-like columns, train/test overlap, class balance.

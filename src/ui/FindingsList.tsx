@@ -122,6 +122,12 @@ export function FindingsList({ findings, droppedColumns, onToggleDrop }: Finding
               <strong>Fix:</strong> {finding.fix}
             </p>
 
+            <p className="finding-link-row">
+              <a className="rule-link" href={`#method-${finding.check}`}>
+                How this is determined
+              </a>
+            </p>
+
             {finding.dropColumns.length > 0 && (
               <div className="drop-options">
                 {finding.dropColumns.map((col) => (

@@ -44,6 +44,7 @@ try {
   await page.getByTestId("verdict").waitFor();
   await page.getByTestId("verdict").scrollIntoViewIfNeeded();
   await page.screenshot({ path: resolve(OUT, "planted-leak.png"), fullPage: true });
+  await page.locator("#methodology").screenshot({ path: resolve(OUT, "methodology.png") });
 
   await page.getByTestId("demo-clean").click();
   await page.getByTestId("run-audit").click();

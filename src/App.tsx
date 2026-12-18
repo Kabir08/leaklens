@@ -10,6 +10,7 @@ import { ColumnMapping } from "./ui/ColumnMapping";
 import { Dropzone } from "./ui/Dropzone";
 import { ExportBar } from "./ui/ExportBar";
 import { FindingsList } from "./ui/FindingsList";
+import { Methodology } from "./ui/Methodology";
 import { SamplePicker } from "./ui/SamplePicker";
 import { SummaryCards } from "./ui/SummaryCards";
 import { VerdictBanner } from "./ui/VerdictBanner";
@@ -173,6 +174,11 @@ export default function App() {
             Runs entirely in your browser — nothing is uploaded. Deterministic seed, no network
             calls.
           </p>
+          <p className="header-nav">
+            <a className="header-link" href="#methodology">
+              Read the methodology ↓
+            </a>
+          </p>
         </div>
       </header>
 
@@ -246,6 +252,8 @@ export default function App() {
             />
           </>
         )}
+
+        <Methodology />
       </main>
 
       <footer className="footer">

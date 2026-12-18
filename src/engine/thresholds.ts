@@ -16,7 +16,6 @@ export const THRESHOLDS = {
   maxAblationFeatures: 40,
   maxTreeDepth: 6,
   minLeaf: 1,
-  numericSplitCandidates: 32,
   maxCategorySplits: 20,
   maxTargetDistinct: 20,
   maxTargetDistinctRatio: 0.2,

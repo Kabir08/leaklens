@@ -731,6 +731,145 @@ input[type="number"] {
   color: var(--text-muted);
 }
 
+/* Methodology */
+.header-nav {
+  margin-top: 10px;
+}
+
+.header-link {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.9;
+}
+
+.header-link:hover {
+  opacity: 1;
+}
+
+.threshold-note a,
+.methodology a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.methodology {
+  scroll-margin-top: 16px;
+}
+
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.method-step {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.method-step h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  flex: none;
+}
+
+.method-step ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.method-subhead {
+  font-size: 16px;
+  margin: 22px 0 6px;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 16px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.rule-table td,
+.rule-table th,
+.thresholds-table td,
+.thresholds-table th {
+  vertical-align: top;
+}
+
+.rule-table tbody th {
+  font-weight: 600;
+  min-width: 150px;
+}
+
+.rule-table tbody th code {
+  font-weight: 400;
+}
+
+.rule-table tr[id],
+.thresholds-table tr[id] {
+  scroll-margin-top: 16px;
+}
+
+.thresholds-table td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.rule-table tr:target,
+.rule-table tr:target th {
+  background: #eef2ff;
+}
+
+.rule-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.rule-link:hover {
+  text-decoration: underline;
+}
+
+.finding-link-row {
+  margin-top: 6px;
+}
+
+.method-limits {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+}
+
 .footer {
   margin-top: auto;
   padding: 18px 20px 26px;
