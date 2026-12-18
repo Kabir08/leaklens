@@ -1,14 +1,14 @@
 # Devpost submission draft — LeakLens
 
-> Fill in the bracketed placeholders (repo URL, live URL, video URL) after creating the GitHub repo and uploading the video.
+> Only the demo video URL remains to be filled in after recording and uploading the video.
 
 ## Fields
 
 - **Project name:** LeakLens
 - **Tagline:** Zero-install ML data-leakage auditor that proves "too good to be true" accuracy with cross-validated ablation.
 - **Category / tracks:** Computer Science & Artificial Intelligence; Mathematics & Physics. Target awards: Technology & AI Innovation, Excellence in Science & Mathematics.
-- **Public repo:** [https://github.com/<user>/leaklens](https://github.com/<user>/leaklens) — replace `<user>`
-- **Live app (GitHub Pages):** [https://<user>.github.io/leaklens/](https://<user>.github.io/leaklens/) — replace `<user>`
+- **Public repo:** [https://github.com/Kabir08/leaklens](https://github.com/Kabir08/leaklens)
+- **Live app (GitHub Pages):** [https://kabir08.github.io/leaklens/](https://kabir08.github.io/leaklens/)
 - **Demo video (2–5 min):** [TODO: video URL]
 - **Built with:** react, typescript, vite, vitest, playwright, html, css
 

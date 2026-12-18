@@ -14,7 +14,10 @@ Upload a labelled CSV and LeakLens tells you whether a model's accuracy is *too 
 
 ## Try it
 
-1. Open the app (deployed on GitHub Pages — see the repo's About link) or run locally:
+- **Live app (GitHub Pages):** <https://kabir08.github.io/leaklens/>
+- **Repository:** <https://github.com/Kabir08/leaklens>
+
+1. Open the live app, or run locally:
    ```bash
    npm install
    npm run dev
@@ -144,7 +147,7 @@ tests/        Vitest suites and small hand-built fixtures
 e2e/          Playwright smoke test
 ```
 
-Scripts: `npm run dev`, `npm run build`, `npm run preview`, `npm run test`, `npm run test:e2e`, `npm run verify`, `npm run generate:fixtures`, `node scripts/capture-screenshots.mjs`.
+Scripts: `npm run dev`, `npm run build`, `npm run preview`, `npm run test`, `npm run test:e2e`, `npm run verify`, `npm run generate:fixtures`, `node scripts/capture-screenshots.mjs`, `node scripts/verify-live.mjs` (post-deploy browser check against the live URL).
 
 ## Acknowledgments
 
